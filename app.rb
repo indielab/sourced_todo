@@ -138,12 +138,6 @@ class App < Sinatra::Base
   end
 
   post '/commands/?' do
-    # Bit hacky, but I want a generic way to validate
-    # all commands and send errors back to the UI
-    # Here I'm relying on the Sourced::UI::Components::Command component
-    # rendering input fields by a specific convention
-    # and sending a [command][_cid] generated ID
-    # If invalid, I send back error message elements targeting those specific IDs on the page
     req_id = request.env['cf-request-id'] || SecureRandom.uuid
     cmd = command_context.build(params[:command].to_h.merge(id: req_id))
     # Console.info cmd.inspect
